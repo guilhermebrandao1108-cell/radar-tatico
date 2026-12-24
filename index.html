@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Radar Tático · Demonstração</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f5;color:#151515;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:0 5% 48px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccc}strong{font-size:20px;letter-spacing:-.7px}small,label{font:12px monospace;letter-spacing:1px;text-transform:uppercase}button{cursor:pointer;background:#111;color:white;border:1px solid #111;border-radius:8px;padding:12px 18px;font:600 14px system-ui}button:hover{background:#444}.light{background:white;color:#171717;border-color:#ccc}.light:hover{background:#eee}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px;margin:26px 0 12px}h2{font-size:21px;letter-spacing:-.6px;margin:0}p,footer{color:#555;margin:10px 0}section,article{background:white;border:1px solid #ddd;border-radius:15px;margin:16px 0;padding:24px}
+article{background:#131313;color:white;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}article small{color:#bbb}b{display:block;font-size:clamp(18px,2.5vw,26px);letter-spacing:-.6px}article b{margin-top:6px}summary{font-weight:600;cursor:pointer}details,.item{border-top:1px solid #ddd;padding:16px 0 0;margin-top:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:20px 0}svg{display:block;width:100%;height:110px;margin:16px 0}footer{font-size:13px}#msg{font-weight:600}button:focus-visible,summary:focus-visible{outline:3px double grey;outline-offset:4px}
+@media(max-width:650px){article{grid-template-columns:1fr 1fr}article div:first-child{grid-column:span 2}section,article{padding:17px}article div:first-child b{font-size:28px}header small{display:none}}
+</style>
+<main>
+<header><strong>◉ &nbsp;Radar Tático</strong><small>Demonstração interativa</small><button class="light" id="reset">Reiniciar</button></header>
+<h1>Carteira de exemplo</h1>
+<p>Dados fictícios · Experimente uma compra e acompanhe a saída no próximo pregão.</p>
+<article id="balance"></article>
+<section><div class="row"><div><small id="day"></small><h2>Análise do mercado</h2></div><button id="scan">Buscar oportunidades</button></div>
+<div id="report"></div><div id="msg" role="status"></div></section>
+<section><h2>Movimentações</h2><div id="history"></div></section>
+<footer>Exemplo com roteiro fixo, sem cotações reais, custos ou impostos. Nenhuma ordem é enviada. A página não coleta dados pessoais e as operações são apagadas ao recarregar. Não constitui recomendação de investimento.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let stage=0;
+const metric=(name,value)=>'<div><small>'+name+'</small><b>'+value+'</b></div>';
+function render(){
+ const held=stage===2||stage===3,price=stage>=3?21:20,cash=stage===4?10050:held?9000:10000;
+ el('balance').innerHTML=metric('Patrimônio',money(cash+(held?50*price:0)))+metric('Caixa livre',money(cash))+metric('Em ações',money(held?50*price:0));
+ el('day').textContent=stage>=3?'Pregão 02 · 15h30':'Pregão 01 · 10h30';
+ el('scan').textContent=['Buscar oportunidades','Registrar compra','Avançar um pregão','Registrar venda','Repetir demonstração'][stage];
+ el('msg').textContent=['','Uma entrada de exemplo encontrada.','Compra registrada. Avance para rever a posição.','Alvo atingido. Confira a saída de exemplo.','Posição encerrada com ganho fictício de R$ 50,00.'][stage];
+ el('history').innerHTML=(stage===4?'<div class="row item"><span>02 · Venda de 50 EX-A a R$ 21,00</span><strong>+ R$ 1.050,00</strong></div>':'')+(stage>=2?'<div class="row item"><span>01 · Compra de 50 EX-A a R$ 20,00</span><strong>− R$ 1.000,00</strong></div>':'')+'<div class="row item"><span>01 · Aporte inicial</span><strong>+ R$ 10.000,00</strong></div>';
+ el('report').innerHTML=stage===0?'<p>Busque oportunidades para comparar três ativos inventados e ver por que dois ficaram de fora.</p>':stage===4?'<p>O papel valorizou 5%. Como a posição ocupava 10% da carteira, o patrimônio aumentou 0,5%. Este cenário foi criado para demonstrar o fluxo.</p>':
+ '<div class="item"><strong>EX-A · Energia</strong><p>'+(stage===3?'Saída ilustrativa · A cotação chegou ao alvo do primeiro pregão.':stage===2?'Posição aberta · Acompanhar até a próxima análise.':'Entrada ilustrativa · Força média · 10% do caixa')+'</p></div>'+
+ '<svg viewBox="0 0 600 110" preserveAspectRatio="none" role="img" aria-label="Trajetória fictícia do preço. A linha tracejada indica o alvo."><path d="M0 10H600" stroke="#777" stroke-dasharray="5 5"/><path d="M0 42L42 64L80 56L120 76L155 68L180 94L232 72L270 85L310 64L370 72L410 48L455 57L500 40'+(stage===3?'L548 29L578 34L600 10':'')+'" fill="none" stroke="black" stroke-width="3"/></svg>'+
+ '<div class="grid">'+metric('Cotação',money(price))+metric('Alvo',money(21))+metric('Quantidade','50 ações')+metric(stage===3?'Venda':'Entrada',money(price*50))+'</div>'+
+ '<p>Neste exemplo, o preço voltou a subir após testar uma região de suporte. A resistência anterior de R$ 21,00 foi escolhida como alvo. O preço também poderia cair abaixo do suporte.</p>'+
+ '<details><summary>Auditoria · 2 ativos rejeitados no primeiro pregão</summary><p>EX-B · Bancos — Pouco espaço entre a cotação e a resistência para compensar o risco.</p><p>EX-C · Saneamento — Histórico incompleto. A análise ficou suspensa.</p></details>';
+}
+el('scan').onclick=()=>{stage=(stage+1)%5;render()};
+el('reset').onclick=()=>{stage=0;render()};
+render();
+</script></html>

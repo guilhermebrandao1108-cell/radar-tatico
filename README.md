@@ -4,7 +4,9 @@
 
 Aplicativo experimental para estudar operações de 1 a 30 dias em ações brasileiras. O projeto combina registro de carteira, análise estatística, alertas por e-mail e auditoria das oportunidades que ficaram de fora.
 
-**Estágio** · Protótipo funcional com piloto por convite em validação. Este repositório apresenta o projeto. O código, a amostra de treinamento e as bases de avaliação permanecem privados.
+**Estágio** · Protótipo funcional com piloto por convite em validação. Este repositório apresenta o projeto. O código do aplicativo real, a amostra de treinamento e as bases de avaliação permanecem privados.
+
+**[Abrir demonstração interativa em português](https://guilhermebrandao1108-cell.github.io/radar-tatico/)**
 
 ![Ilustração do painel com saldo fictício e dois ativos inventados](imagens/painel.png)
 
@@ -50,7 +52,7 @@ A auditoria registra decisões e motivos no momento da busca. Depois calcula o d
 
 ## Privacidade e acesso
 
-O material público contém apenas esta apresentação e uma imagem ilustrativa. No piloto, cada participante usa a própria conta Google e a própria chave de cotações. O acesso depende de convite. Durante a validação, use somente dados fictícios.
+A demonstração pública usa ativos inventados e um roteiro fixo. Seu código é público e independente do aplicativo privado. No piloto, cada participante usa a própria conta Google e a própria chave de cotações. O acesso depende de convite. Durante a validação, use somente dados fictícios.
 
 Nunca publique chaves, e-mails, extratos ou informações financeiras em issues, comentários ou capturas de tela.
 

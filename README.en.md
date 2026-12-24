@@ -4,7 +4,9 @@
 
 Radar Tático is an experimental web app for studying Brazilian stock trades held for 1 to 30 days. It combines portfolio tracking, statistical analysis, email alerts, and a record of opportunities the model passed over.
 
-**Status** · Working prototype. An invitation-only pilot is undergoing validation. This repository presents the project. The source code, training sample, and evaluation datasets remain private.
+**Status** · Working prototype. An invitation-only pilot is undergoing validation. This repository presents the project. The production app’s source code, training sample, and evaluation datasets remain private.
+
+**[Try the interactive demo in Portuguese](https://guilhermebrandao1108-cell.github.io/radar-tatico/)**
 
 ![Illustration of the portfolio dashboard showing a fictional cash balance and two sample holdings](imagens/painel.png)
 
@@ -50,7 +52,7 @@ The audit records each decision and its rationale at scan time. It then measures
 
 ## Privacy and access
 
-This public repository contains the project overview in two languages and an illustrative image. Pilot participants need an invitation, their own Google account, and their own market data API key. Use fictional data only during validation.
+The public demo uses fictional assets and a scripted scenario. Its code is public and independent of the private app. Pilot participants need an invitation, their own Google account, and their own market data API key. Use fictional data only during validation.
 
 Never post API keys, email addresses, account statements, or financial details in issues, comments, or screenshots.
 
